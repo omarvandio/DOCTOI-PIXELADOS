@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+boto3
+python-dotenv
+python-jose[cryptography]
+passlib[bcrypt]
+slowapi
+pydantic
+pydantic-settings
+email-validator
+selenium
+webdriver-manager
+requests
