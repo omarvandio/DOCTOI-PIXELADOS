@@ -54,3 +54,5 @@ debug_*.png
 
 # Otros (archivos de desarrollo)
 otros/
+secrets_*.json
+trust-policy.json

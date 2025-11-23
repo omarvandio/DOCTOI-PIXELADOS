@@ -1,0 +1,64 @@
+{
+    "family": "doctoio-api-task",
+    "networkMode": "awsvpc",
+    "requiresCompatibilities": [
+        "FARGATE"
+    ],
+    "cpu": "512",
+    "memory": "1024",
+    "executionRoleArn": "arn:aws:iam::173363388446:role/ecsTaskExecutionRole",
+    "containerDefinitions": [
+        {
+            "name": "doctoio-api",
+            "image": "173363388446.dkr.ecr.us-east-1.amazonaws.com/doctoio-api:latest",
+            "essential": true,
+            "portMappings": [
+                {
+                    "containerPort": 8000,
+                    "protocol": "tcp"
+                }
+            ],
+            "environment": [
+                {
+                    "name": "AWS_REGION",
+                    "value": "us-east-1"
+                },
+                {
+                    "name": "JWT_ALGORITHM",
+                    "value": "HS256"
+                },
+                {
+                    "name": "ACCESS_TOKEN_EXPIRE_MINUTES",
+                    "value": "30"
+                }
+            ],
+            "secrets": [
+                {
+                    "name": "AWS_ACCESS_KEY_ID",
+                    "valueFrom": "arn:aws:secretsmanager:us-east-1:173363388446:secret:doctoio/credentials:AWS_ACCESS_KEY_ID::"
+                },
+                {
+                    "name": "AWS_SECRET_ACCESS_KEY",
+                    "valueFrom": "arn:aws:secretsmanager:us-east-1:173363388446:secret:doctoio/credentials:AWS_SECRET_ACCESS_KEY::"
+                },
+                {
+                    "name": "AWS_SESSION_TOKEN",
+                    "valueFrom": "arn:aws:secretsmanager:us-east-1:173363388446:secret:doctoio/credentials:AWS_SESSION_TOKEN::"
+                },
+                {
+                    "name": "JWT_SECRET_KEY",
+                    "valueFrom": "arn:aws:secretsmanager:us-east-1:173363388446:secret:doctoio/credentials:JWT_SECRET_KEY::"
+                }
+            ],
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-group": "/ecs/doctoio-api",
+                    "awslogs-region": "us-east-1",
+                    "awslogs-stream-prefix": "ecs",
+                    "awslogs-create-group": "true"
+                }
+            }
+        }
+    ]
+}

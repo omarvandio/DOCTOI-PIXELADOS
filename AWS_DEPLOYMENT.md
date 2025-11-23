@@ -131,6 +131,22 @@ Una vez que la imagen esté en ECR, puedes usarla en:
 }
 ```
 
+## 🛡️ Roles IAM y Seguridad
+
+El despliegue utiliza roles IAM específicos para garantizar la seguridad siguiendo el principio de menor privilegio.
+
+### 1. ECS Task Execution Role (`executionRoleArn`)
+**Rol:** `ecsTaskExecutionRole`
+**Uso:** Utilizado por el agente de infraestructura de ECS (no por tu código).
+**Permisos:**
+- `AmazonECSTaskExecutionRolePolicy`: Permite descargar imágenes de ECR y crear logs en CloudWatch.
+- `SecretsManagerReadWrite`: Permite desencriptar las credenciales guardadas en Secrets Manager para pasarlas al contenedor.
+
+### 2. ECS Task Role (`taskRoleArn`)
+**Rol:** *Opcional (No configurado actualmente)*
+**Uso:** Utilizado por el código de la aplicación para acceder a servicios AWS sin credenciales.
+**Nota:** Actualmente la aplicación utiliza credenciales explícitas inyectadas vía variables de entorno desde Secrets Manager, por lo que este rol no es estrictamente necesario, pero es una mejora de seguridad recomendada para el futuro.
+
 ## 🔐 Gestión de Secretos
 
 ### Opción 1: AWS Secrets Manager (Recomendado para producción)
